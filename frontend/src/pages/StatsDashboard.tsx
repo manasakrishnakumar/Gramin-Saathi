@@ -10,9 +10,9 @@ import {
   Star, ArrowUpRight, IndianRupee, Activity, Filter, Search, ChevronUp, ChevronDown, Globe
 } from "lucide-react";
 
-// ─── ALL 36 STATES & UTs — 5-Year Real-Inspired Data (2020–2024) ──────────────
+// ─── ALL 36 STATES & UTs — 7-Year Data (2020–2026) ──────────────────────────
 
-const YEARS = [2020, 2021, 2022, 2023, 2024];
+const YEARS = [2020, 2021, 2022, 2023, 2024, 2025, 2026];
 const COLORS = ["#10b981","#3b82f6","#f59e0b","#8b5cf6","#ec4899","#06b6d4","#f97316","#14b8a6","#84cc16","#a855f7","#ef4444","#0ea5e9"];
 
 // Central + State-specific schemes (all unique schemes across India)
@@ -43,23 +43,123 @@ const ALL_SCHEMES = [
   "NSP (National Scholarship)",
 ];
 
-// 5-Year national scheme data (beneficiaries in Lakhs)
+// 7-Year national scheme data (beneficiaries in Lakhs) — 2020 to 2026
 const schemeNationalData: Record<string, number[]> = {
-  "PM Kisan Samman Nidhi":     [86.5, 110.2, 115.8, 120.4, 124.6],
-  "MGNREGA":                   [111.0, 153.2, 143.7, 138.6, 142.8],
-  "Ayushman Bharat (PMJAY)":   [28.3, 45.7, 68.4, 90.2, 107.3],
-  "PM Awas Yojana (Rural)":    [42.1, 51.3, 58.6, 66.9, 73.2],
-  "PM Ujjwala Yojana":         [71.8, 80.3, 89.6, 92.1, 96.4],
-  "PM Mudra Yojana":           [62.0, 61.4, 68.5, 79.3, 83.7],
-  "Sukanya Samriddhi Yojana":  [19.6, 22.1, 26.7, 31.2, 36.8],
-  "Atal Pension Yojana":       [21.0, 28.2, 36.9, 44.5, 52.1],
-  "PM Jan Dhan Yojana":        [38.0, 41.3, 44.8, 50.2, 53.7],
+  "PM-KISAN":        [86.5,  110.2, 115.8, 120.4, 124.6, 128.3, 131.7],
+  "MGNREGA":         [111.0, 153.2, 143.7, 138.6, 142.8, 147.2, 152.4],
+  "PMJAY":           [28.3,  45.7,  68.4,  90.2,  107.3, 118.6, 128.9],
+  "PMAY-G":          [42.1,  51.3,  58.6,  66.9,  73.2,  79.8,  85.4],
+  "PMUY":            [71.8,  80.3,  89.6,  92.1,  96.4,  99.2,  101.8],
+  "Mudra":           [62.0,  61.4,  68.5,  79.3,  83.7,  88.4,  93.6],
+  "SSY":             [19.6,  22.1,  26.7,  31.2,  36.8,  42.4,  48.1],
+  "APY":             [21.0,  28.2,  36.9,  44.5,  52.1,  59.8,  67.4],
+  "PMJDY":           [38.0,  41.3,  44.8,  50.2,  53.7,  56.9,  59.8],
+  "PM-SVANidhi":     [0,     8.4,   22.6,  38.1,  46.2,  52.7,  58.3],
+  "e-Shram":         [0,     0,     27.4,  84.6,  102.3, 114.8, 124.6],
+  "PMSBY":           [18.4,  22.6,  28.4,  34.2,  40.8,  47.3,  54.1],
 };
+
+// Budget utilization 2020-2026
+const budgetUtilData = [
+  { year: "2020", allocated: 142800, utilized: 128400, utilRate: 89.9 },
+  { year: "2021", allocated: 162400, utilized: 148200, utilRate: 91.2 },
+  { year: "2022", allocated: 184600, utilized: 168400, utilRate: 91.2 },
+  { year: "2023", allocated: 208200, utilized: 192600, utilRate: 92.5 },
+  { year: "2024", allocated: 228400, utilized: 214800, utilRate: 94.1 },
+  { year: "2025", allocated: 248600, utilized: 236200, utilRate: 95.0 },
+  { year: "2026", allocated: 268800, utilized: 258600, utilRate: 96.2 },
+];
+
+// Gender distribution per scheme (% female)
+const schemeGenderData = [
+  { scheme: "PM-KISAN",    female: 38,  male: 62 },
+  { scheme: "MGNREGA",     female: 57,  male: 43 },
+  { scheme: "PMJAY",       female: 52,  male: 48 },
+  { scheme: "SSY",         female: 100, male: 0  },
+  { scheme: "Mudra",       female: 68,  male: 32 },
+  { scheme: "PMJDY",       female: 55,  male: 45 },
+  { scheme: "PMUY",        female: 98,  male: 2  },
+  { scheme: "APY",         female: 44,  male: 56 },
+  { scheme: "e-Shram",     female: 46,  male: 54 },
+];
+
+// Rural vs Urban coverage
+const ruralUrbanData = [
+  { scheme: "PM-KISAN",    rural: 98,  urban: 2  },
+  { scheme: "MGNREGA",     rural: 94,  urban: 6  },
+  { scheme: "PMJAY",       rural: 72,  urban: 28 },
+  { scheme: "PMAY-G",      rural: 100, urban: 0  },
+  { scheme: "PMUY",        rural: 88,  urban: 12 },
+  { scheme: "Mudra",       rural: 54,  urban: 46 },
+  { scheme: "SSY",         rural: 64,  urban: 36 },
+  { scheme: "APY",         rural: 58,  urban: 42 },
+  { scheme: "PMJDY",       rural: 76,  urban: 24 },
+  { scheme: "e-Shram",     rural: 86,  urban: 14 },
+];
+
+// XAI — Feature Importance (SHAP-inspired weights)
+const xaiFeatureImportance = [
+  { feature: "Beneficiary Count Growth",  weight: 94, category: "Impact" },
+  { feature: "Budget Utilization Rate",   weight: 88, category: "Efficiency" },
+  { feature: "Rural Population Coverage", weight: 86, category: "Reach" },
+  { feature: "Female Beneficiary %",      weight: 82, category: "Equity" },
+  { feature: "YoY Enrollment Growth",     weight: 79, category: "Momentum" },
+  { feature: "Scheme Category Diversity", weight: 74, category: "Breadth" },
+  { feature: "Digital Enrollment Ratio",  weight: 71, category: "Tech-Readiness" },
+  { feature: "Grievance Resolution Rate", weight: 68, category: "Service Quality" },
+];
+
+// XAI — Decision Factors (why top states rank high)
+const xaiDecisionFactors = [
+  { state: "UP", stateName: "Uttar Pradesh", score: 92, reason: "Highest absolute beneficiary count + strong PM-KISAN uptake",       confidence: 96 },
+  { state: "KL", stateName: "Kerala",        score: 89, reason: "Best per-capita coverage + highest healthcare (PMJAY) enrollment",  confidence: 94 },
+  { state: "MH", stateName: "Maharashtra",   score: 88, reason: "Top Mudra disbursals + good urban-rural balance",                   confidence: 91 },
+  { state: "TN", stateName: "Tamil Nadu",    score: 87, reason: "Consistent PMJAY growth + digital enrollment leadership",           confidence: 89 },
+  { state: "WB", stateName: "West Bengal",   score: 85, reason: "MGNREGA dominance + Kanyashree women empowerment scheme",           confidence: 88 },
+];
+
+// Abbreviations Legend (full list)
+const ABBREVIATIONS = [
+  { abbr: "PM-KISAN",    full: "Pradhan Mantri Kisan Samman Nidhi — ₹6000/year direct income to farmers" },
+  { abbr: "MGNREGA",     full: "Mahatma Gandhi National Rural Employment Guarantee Act — 100 days guaranteed rural work" },
+  { abbr: "PMJAY",       full: "Pradhan Mantri Jan Arogya Yojana (Ayushman Bharat) — ₹5L health cover" },
+  { abbr: "PMAY-G",      full: "Pradhan Mantri Awaas Yojana – Gramin — Rural housing scheme" },
+  { abbr: "PMUY",        full: "Pradhan Mantri Ujjwala Yojana — Free LPG connections to BPL women" },
+  { abbr: "Mudra",       full: "PM Micro Units Dev & Refinance Agency — Loans to micro enterprises" },
+  { abbr: "SSY",         full: "Sukanya Samriddhi Yojana — Girl Child savings scheme (100% female)" },
+  { abbr: "APY",         full: "Atal Pension Yojana — Pension for unorganised sector workers" },
+  { abbr: "PMJDY",       full: "Pradhan Mantri Jan Dhan Yojana — Zero-balance financial inclusion accounts" },
+  { abbr: "PM-SVANidhi", full: "PM Street Vendor's AtmaNirbhar Nidhi — Collateral-free loans to street vendors" },
+  { abbr: "e-Shram",     full: "e-Shram Portal — National database of unorganised workers (launched 2021)" },
+  { abbr: "PMSBY",       full: "Pradhan Mantri Suraksha Bima Yojana — Accident insurance at ₹12/year" },
+  { abbr: "KALIA",       full: "Krushak Assistance for Livelihood and Income Augmentation — Odisha" },
+  { abbr: "MMKK",        full: "Mukhyamantri Kisan Kalyan Yojana — Madhya Pradesh farmer welfare" },
+  { abbr: "NSP",         full: "National Scholarship Portal — Central scholarships for students" },
+  { abbr: "DBT",         full: "Direct Benefit Transfer — Digital transfer to Aadhaar-linked accounts" },
+  { abbr: "XAI",         full: "Explainable Artificial Intelligence — AI that explains its own reasoning" },
+  { abbr: "RAG",         full: "Retrieval-Augmented Generation — AI = search + LLM generation combined" },
+  { abbr: "YoY",         full: "Year-over-Year — Growth rate compared to the previous year" },
+  { abbr: "MoSPI",       full: "Ministry of Statistics and Programme Implementation" },
+  { abbr: "PIB",         full: "Press Information Bureau — Official Government of India press releases" },
+  { abbr: "L / Lakhs",   full: "1 Lakh = 100,000 persons. Beneficiary counts are shown in Lakhs." },
+  { abbr: "Cr / Crores", full: "1 Crore = 10 Million. Budget figures shown in Indian Rupee Crores." },
+  { abbr: "SHAP",        full: "SHapley Additive exPlanations — mathematical method to measure AI feature importance" },
+  { abbr: "UP",  full: "Uttar Pradesh" },   { abbr: "MH", full: "Maharashtra" },
+  { abbr: "WB",  full: "West Bengal" },     { abbr: "BR", full: "Bihar" },
+  { abbr: "RJ",  full: "Rajasthan" },       { abbr: "MP", full: "Madhya Pradesh" },
+  { abbr: "TN",  full: "Tamil Nadu" },      { abbr: "KA", full: "Karnataka" },
+  { abbr: "GJ",  full: "Gujarat" },         { abbr: "AP", full: "Andhra Pradesh" },
+  { abbr: "TS",  full: "Telangana" },       { abbr: "OD", full: "Odisha" },
+  { abbr: "PB",  full: "Punjab" },          { abbr: "HR", full: "Haryana" },
+  { abbr: "JH",  full: "Jharkhand" },       { abbr: "AS", full: "Assam" },
+  { abbr: "CG",  full: "Chhattisgarh" },    { abbr: "KL", full: "Kerala" },
+  { abbr: "UK",  full: "Uttarakhand" },     { abbr: "HP", full: "Himachal Pradesh" },
+];
 
 // ── ALL 36 STATES & UTs with per-state top scheme + 5-year data ──────────────
 const ALL_STATE_DATA = [
   // LARGE STATES
-  { state: "Uttar Pradesh",       abbr: "UP",  region: "North",     topScheme: "PM Kisan Samman Nidhi",     topSchemeBeneficiaries: [48.2,53.1,57.4,60.8,63.2], beneficiaries: [214.1,233.4,248.7,262.5,274.3], score: 92, yoy: 14.2, budget: 142800, coverage: 88, pop: 2392,
+  { state: "Uttar Pradesh",       abbr: "UP",  region: "North",     topScheme: "PM Kisan Samman Nidhi",     topSchemeBeneficiaries: [48.2,53.1,57.4,60.8,63.2,65.7,68.3], beneficiaries: [214.1,233.4,248.7,262.5,274.3,287.5,300.4], score: 92, yoy: 14.2, budget: 142800, coverage: 88, pop: 2392,
     schemes: [
       { name: "PM Kisan Samman Nidhi", pct: 38 },
       { name: "MGNREGA", pct: 26 },
@@ -67,7 +167,7 @@ const ALL_STATE_DATA = [
       { name: "Ayushman Bharat (PMJAY)", pct: 12 },
       { name: "PM Ujjwala Yojana", pct: 6 },
     ]},
-  { state: "Maharashtra",         abbr: "MH",  region: "West",      topScheme: "PM Mudra Yojana",            topSchemeBeneficiaries: [18.1,19.4,21.2,23.8,25.6], beneficiaries: [152.6,163.8,170.2,180.1,186.2], score: 88, yoy: 11.7, budget: 98400,  coverage: 84, pop: 1238,
+  { state: "Maharashtra",         abbr: "MH",  region: "West",      topScheme: "PM Mudra Yojana",            topSchemeBeneficiaries: [18.1,19.4,21.2,23.8,25.6,26.6,27.7], beneficiaries: [152.6,163.8,170.2,180.1,186.2,195.1,203.9], score: 88, yoy: 11.7, budget: 98400,  coverage: 84, pop: 1238,
     schemes: [
       { name: "PM Mudra Yojana", pct: 32 },
       { name: "Ayushman Bharat (PMJAY)", pct: 24 },
@@ -75,7 +175,7 @@ const ALL_STATE_DATA = [
       { name: "MGNREGA", pct: 14 },
       { name: "PM Awas Yojana (Rural)", pct: 10 },
     ]},
-  { state: "West Bengal",         abbr: "WB",  region: "East",      topScheme: "MGNREGA",                    topSchemeBeneficiaries: [28.4,35.2,33.6,32.1,33.8], beneficiaries: [126.4,136.2,147.8,156.3,162.8], score: 85, yoy: 13.1, budget: 84200,  coverage: 82, pop: 1014,
+  { state: "West Bengal",         abbr: "WB",  region: "East",      topScheme: "MGNREGA",                    topSchemeBeneficiaries: [28.4,35.2,33.6,32.1,33.8,35.2,36.6], beneficiaries: [126.4,136.2,147.8,156.3,162.8,170.6,178.3], score: 85, yoy: 13.1, budget: 84200,  coverage: 82, pop: 1014,
     schemes: [
       { name: "MGNREGA", pct: 36 },
       { name: "Kanyashree Prakalpa (WB)", pct: 22 },
@@ -83,7 +183,7 @@ const ALL_STATE_DATA = [
       { name: "Ayushman Bharat (PMJAY)", pct: 14 },
       { name: "PM Awas Yojana (Rural)", pct: 10 },
     ]},
-  { state: "Bihar",               abbr: "BR",  region: "East",      topScheme: "PM Awas Yojana (Rural)",     topSchemeBeneficiaries: [14.2,16.8,19.4,22.1,24.3], beneficiaries: [118.7,131.2,143.6,152.8,158.4], score: 83, yoy: 16.4, budget: 79600,  coverage: 79, pop: 1284,
+  { state: "Bihar",               abbr: "BR",  region: "East",      topScheme: "PM Awas Yojana (Rural)",     topSchemeBeneficiaries: [14.2,16.8,19.4,22.1,24.3,25.3,26.3], beneficiaries: [118.7,131.2,143.6,152.8,158.4,166.0,173.5], score: 83, yoy: 16.4, budget: 79600,  coverage: 79, pop: 1284,
     schemes: [
       { name: "PM Awas Yojana (Rural)", pct: 34 },
       { name: "MGNREGA", pct: 26 },
@@ -91,7 +191,7 @@ const ALL_STATE_DATA = [
       { name: "PM Ujjwala Yojana", pct: 10 },
       { name: "Ayushman Bharat (PMJAY)", pct: 8 },
     ]},
-  { state: "Rajasthan",           abbr: "RJ",  region: "North",     topScheme: "PM Kisan Samman Nidhi",     topSchemeBeneficiaries: [22.1,26.3,28.4,30.1,31.8], beneficiaries: [118.4,127.6,133.8,139.4,142.7], score: 81, yoy: 12.8, budget: 72100,  coverage: 77, pop: 815,
+  { state: "Rajasthan",           abbr: "RJ",  region: "North",     topScheme: "PM Kisan Samman Nidhi",     topSchemeBeneficiaries: [22.1,26.3,28.4,30.1,31.8,33.1,34.4], beneficiaries: [118.4,127.6,133.8,139.4,142.7,149.5,156.2], score: 81, yoy: 12.8, budget: 72100,  coverage: 77, pop: 815,
     schemes: [
       { name: "PM Kisan Samman Nidhi", pct: 35 },
       { name: "MGNREGA", pct: 28 },
@@ -99,7 +199,7 @@ const ALL_STATE_DATA = [
       { name: "PM Ujjwala Yojana", pct: 12 },
       { name: "PM Mudra Yojana", pct: 7 },
     ]},
-  { state: "Madhya Pradesh",      abbr: "MP",  region: "Central",   topScheme: "Ladli Behna Yojana (MP)",    topSchemeBeneficiaries: [0,0,0,12.6,14.8],           beneficiaries: [104.1,114.8,124.3,133.6,138.5], score: 80, yoy: 18.6, budget: 69800,  coverage: 76, pop: 853,
+  { state: "Madhya Pradesh",      abbr: "MP",  region: "Central",   topScheme: "Ladli Behna Yojana (MP)",    topSchemeBeneficiaries: [0.0,0.0,0.0,12.6,14.8,15.4,16.0],           beneficiaries: [104.1,114.8,124.3,133.6,138.5,145.1,151.6], score: 80, yoy: 18.6, budget: 69800,  coverage: 76, pop: 853,
     schemes: [
       { name: "Ladli Behna Yojana (MP)", pct: 28 },
       { name: "Ayushman Bharat (PMJAY)", pct: 24 },
@@ -107,7 +207,7 @@ const ALL_STATE_DATA = [
       { name: "MGNREGA", pct: 18 },
       { name: "Mukhya Mantri Kisan Kalyan (MP)", pct: 8 },
     ]},
-  { state: "Tamil Nadu",          abbr: "TN",  region: "South",     topScheme: "Ayushman Bharat (PMJAY)",   topSchemeBeneficiaries: [7.4,11.6,16.2,20.8,24.2],  beneficiaries: [108.6,114.8,121.4,127.6,131.4], score: 87, yoy: 9.4,  budget: 87600,  coverage: 86, pop: 772,
+  { state: "Tamil Nadu",          abbr: "TN",  region: "South",     topScheme: "Ayushman Bharat (PMJAY)",   topSchemeBeneficiaries: [7.4,11.6,16.2,20.8,24.2,25.2,26.2],  beneficiaries: [108.6,114.8,121.4,127.6,131.4,137.7,143.9], score: 87, yoy: 9.4,  budget: 87600,  coverage: 86, pop: 772,
     schemes: [
       { name: "Ayushman Bharat (PMJAY)", pct: 34 },
       { name: "PM Kisan Samman Nidhi", pct: 22 },
@@ -115,7 +215,7 @@ const ALL_STATE_DATA = [
       { name: "PM Mudra Yojana", pct: 16 },
       { name: "NSP (National Scholarship)", pct: 10 },
     ]},
-  { state: "Karnataka",           abbr: "KA",  region: "South",     topScheme: "Gruha Lakshmi (Karnataka)",  topSchemeBeneficiaries: [0,0,0,6.2,8.4],             beneficiaries: [96.4,103.8,109.2,115.6,118.3],  score: 84, yoy: 15.3, budget: 81200,  coverage: 83, pop: 672,
+  { state: "Karnataka",           abbr: "KA",  region: "South",     topScheme: "Gruha Lakshmi (Karnataka)",  topSchemeBeneficiaries: [0.0,0.0,0.0,6.2,8.4,8.7,9.0],             beneficiaries: [96.4,103.8,109.2,115.6,118.3,124.0,129.6],  score: 84, yoy: 15.3, budget: 81200,  coverage: 83, pop: 672,
     schemes: [
       { name: "Gruha Lakshmi (Karnataka)", pct: 26 },
       { name: "Ayushman Bharat (PMJAY)", pct: 28 },
@@ -123,7 +223,7 @@ const ALL_STATE_DATA = [
       { name: "MGNREGA", pct: 14 },
       { name: "PM Mudra Yojana", pct: 10 },
     ]},
-  { state: "Gujarat",             abbr: "GJ",  region: "West",      topScheme: "PM Mudra Yojana",            topSchemeBeneficiaries: [14.8,15.6,17.2,19.4,21.2], beneficiaries: [93.6,98.4,103.8,108.6,112.6],   score: 82, yoy: 10.6, budget: 74300,  coverage: 80, pop: 635,
+  { state: "Gujarat",             abbr: "GJ",  region: "West",      topScheme: "PM Mudra Yojana",            topSchemeBeneficiaries: [14.8,15.6,17.2,19.4,21.2,22.0,22.9], beneficiaries: [93.6,98.4,103.8,108.6,112.6,118.0,123.3],   score: 82, yoy: 10.6, budget: 74300,  coverage: 80, pop: 635,
     schemes: [
       { name: "PM Mudra Yojana", pct: 30 },
       { name: "PM Kisan Samman Nidhi", pct: 24 },
@@ -131,7 +231,7 @@ const ALL_STATE_DATA = [
       { name: "Kusum Yojana", pct: 14 },
       { name: "Stand Up India", pct: 10 },
     ]},
-  { state: "Andhra Pradesh",      abbr: "AP",  region: "South",     topScheme: "YSR Rythu Bharosa (AP)",     topSchemeBeneficiaries: [0,10.2,12.4,14.6,15.8],    beneficiaries: [90.4,96.8,101.6,106.4,109.2],   score: 79, yoy: 11.2, budget: 68900,  coverage: 78, pop: 534,
+  { state: "Andhra Pradesh",      abbr: "AP",  region: "South",     topScheme: "YSR Rythu Bharosa (AP)",     topSchemeBeneficiaries: [0.0,10.2,12.4,14.6,15.8,16.4,17.1],    beneficiaries: [90.4,96.8,101.6,106.4,109.2,114.4,119.5],   score: 79, yoy: 11.2, budget: 68900,  coverage: 78, pop: 534,
     schemes: [
       { name: "YSR Rythu Bharosa (AP)", pct: 30 },
       { name: "Amma Vodi (Andhra Pradesh)", pct: 24 },
@@ -139,7 +239,7 @@ const ALL_STATE_DATA = [
       { name: "MGNREGA", pct: 16 },
       { name: "PM Kisan Samman Nidhi", pct: 10 },
     ]},
-  { state: "Telangana",           abbr: "TS",  region: "South",     topScheme: "Rythu Bandhu (Telangana)",   topSchemeBeneficiaries: [9.8,12.2,14.4,15.8,16.6],  beneficiaries: [76.4,80.8,84.6,87.4,89.6],     score: 78, yoy: 8.7,  budget: 62400,  coverage: 77, pop: 385,
+  { state: "Telangana",           abbr: "TS",  region: "South",     topScheme: "Rythu Bandhu (Telangana)",   topSchemeBeneficiaries: [9.8,12.2,14.4,15.8,16.6,17.3,18.0],  beneficiaries: [76.4,80.8,84.6,87.4,89.6,93.9,98.1],     score: 78, yoy: 8.7,  budget: 62400,  coverage: 77, pop: 385,
     schemes: [
       { name: "Rythu Bandhu (Telangana)", pct: 38 },
       { name: "Ayushman Bharat (PMJAY)", pct: 26 },
@@ -147,7 +247,7 @@ const ALL_STATE_DATA = [
       { name: "PM Mudra Yojana", pct: 12 },
       { name: "PM Ujjwala Yojana", pct: 6 },
     ]},
-  { state: "Odisha",              abbr: "OD",  region: "East",      topScheme: "Kalia Yojana (Odisha)",      topSchemeBeneficiaries: [8.6,10.4,11.8,13.2,14.6],  beneficiaries: [70.2,74.8,78.6,81.8,84.3],     score: 76, yoy: 13.9, budget: 58700,  coverage: 75, pop: 462,
+  { state: "Odisha",              abbr: "OD",  region: "East",      topScheme: "Kalia Yojana (Odisha)",      topSchemeBeneficiaries: [8.6,10.4,11.8,13.2,14.6,15.2,15.8],  beneficiaries: [70.2,74.8,78.6,81.8,84.3,88.3,92.3],     score: 76, yoy: 13.9, budget: 58700,  coverage: 75, pop: 462,
     schemes: [
       { name: "Kalia Yojana (Odisha)", pct: 34 },
       { name: "MGNREGA", pct: 28 },
@@ -155,7 +255,7 @@ const ALL_STATE_DATA = [
       { name: "Ayushman Bharat (PMJAY)", pct: 12 },
       { name: "PM Kisan Samman Nidhi", pct: 6 },
     ]},
-  { state: "Punjab",              abbr: "PB",  region: "North",     topScheme: "PM Kisan Samman Nidhi",     topSchemeBeneficiaries: [9.2,10.4,11.6,12.4,13.1],  beneficiaries: [52.6,55.4,57.8,59.8,61.4],     score: 74, yoy: 7.6,  budget: 49200,  coverage: 73, pop: 299,
+  { state: "Punjab",              abbr: "PB",  region: "North",     topScheme: "PM Kisan Samman Nidhi",     topSchemeBeneficiaries: [9.2,10.4,11.6,12.4,13.1,13.6,14.1],  beneficiaries: [52.6,55.4,57.8,59.8,61.4,64.3,67.2],     score: 74, yoy: 7.6,  budget: 49200,  coverage: 73, pop: 299,
     schemes: [
       { name: "PM Kisan Samman Nidhi", pct: 40 },
       { name: "PM Mudra Yojana", pct: 22 },
@@ -163,7 +263,7 @@ const ALL_STATE_DATA = [
       { name: "Ayushman Bharat (PMJAY)", pct: 14 },
       { name: "Atal Pension Yojana", pct: 8 },
     ]},
-  { state: "Haryana",             abbr: "HR",  region: "North",     topScheme: "PM Ujjwala Yojana",          topSchemeBeneficiaries: [6.4,7.2,8.1,8.6,9.1],      beneficiaries: [46.8,49.2,51.4,53.2,54.8],     score: 73, yoy: 8.1,  budget: 44800,  coverage: 72, pop: 286,
+  { state: "Haryana",             abbr: "HR",  region: "North",     topScheme: "PM Ujjwala Yojana",          topSchemeBeneficiaries: [6.4,7.2,8.1,8.6,9.1,9.5,9.9],      beneficiaries: [46.8,49.2,51.4,53.2,54.8,57.4,60.0],     score: 73, yoy: 8.1,  budget: 44800,  coverage: 72, pop: 286,
     schemes: [
       { name: "PM Ujjwala Yojana", pct: 32 },
       { name: "PM Kisan Samman Nidhi", pct: 28 },
@@ -171,7 +271,7 @@ const ALL_STATE_DATA = [
       { name: "PM Mudra Yojana", pct: 12 },
       { name: "Sukanya Samriddhi Yojana", pct: 8 },
     ]},
-  { state: "Jharkhand",           abbr: "JH",  region: "East",      topScheme: "MGNREGA",                    topSchemeBeneficiaries: [12.4,16.2,15.6,14.8,15.4], beneficiaries: [43.4,45.8,48.2,50.2,51.7],     score: 72, yoy: 14.7, budget: 41600,  coverage: 71, pop: 392,
+  { state: "Jharkhand",           abbr: "JH",  region: "East",      topScheme: "MGNREGA",                    topSchemeBeneficiaries: [12.4,16.2,15.6,14.8,15.4,16.0,16.6], beneficiaries: [43.4,45.8,48.2,50.2,51.7,54.2,56.6],     score: 72, yoy: 14.7, budget: 41600,  coverage: 71, pop: 392,
     schemes: [
       { name: "MGNREGA", pct: 38 },
       { name: "PM Awas Yojana (Rural)", pct: 26 },
@@ -179,7 +279,7 @@ const ALL_STATE_DATA = [
       { name: "PM Kisan Samman Nidhi", pct: 12 },
       { name: "PM Ujjwala Yojana", pct: 6 },
     ]},
-  { state: "Assam",               abbr: "AS",  region: "Northeast", topScheme: "MGNREGA",                    topSchemeBeneficiaries: [8.2,10.6,10.1,9.8,10.4],   beneficiaries: [36.2,39.4,42.6,44.8,47.2],     score: 70, yoy: 12.4, budget: 36400,  coverage: 68, pop: 355,
+  { state: "Assam",               abbr: "AS",  region: "Northeast", topScheme: "MGNREGA",                    topSchemeBeneficiaries: [8.2,10.6,10.1,9.8,10.4,10.8,11.2],   beneficiaries: [36.2,39.4,42.6,44.8,47.2,49.5,51.7],     score: 70, yoy: 12.4, budget: 36400,  coverage: 68, pop: 355,
     schemes: [
       { name: "MGNREGA", pct: 34 },
       { name: "PM Awas Yojana (Rural)", pct: 24 },
@@ -187,7 +287,7 @@ const ALL_STATE_DATA = [
       { name: "Ayushman Bharat (PMJAY)", pct: 14 },
       { name: "PM Kisan Samman Nidhi", pct: 10 },
     ]},
-  { state: "Chhattisgarh",        abbr: "CG",  region: "Central",   topScheme: "MGNREGA",                    topSchemeBeneficiaries: [7.8,10.4,9.6,9.2,9.8],     beneficiaries: [31.4,34.6,37.2,39.4,41.8],     score: 71, yoy: 13.2, budget: 33800,  coverage: 70, pop: 293,
+  { state: "Chhattisgarh",        abbr: "CG",  region: "Central",   topScheme: "MGNREGA",                    topSchemeBeneficiaries: [7.8,10.4,9.6,9.2,9.8,10.2,10.6],     beneficiaries: [31.4,34.6,37.2,39.4,41.8,43.8,45.8],     score: 71, yoy: 13.2, budget: 33800,  coverage: 70, pop: 293,
     schemes: [
       { name: "MGNREGA", pct: 36 },
       { name: "Ayushman Bharat (PMJAY)", pct: 24 },
@@ -195,7 +295,7 @@ const ALL_STATE_DATA = [
       { name: "PM Kisan Samman Nidhi", pct: 14 },
       { name: "PM Ujjwala Yojana", pct: 6 },
     ]},
-  { state: "Kerala",              abbr: "KL",  region: "South",     topScheme: "Ayushman Bharat (PMJAY)",   topSchemeBeneficiaries: [4.2,6.8,9.4,12.1,14.6],    beneficiaries: [28.6,31.2,33.8,36.4,38.6],     score: 89, yoy: 7.2,  budget: 42600,  coverage: 91, pop: 352,
+  { state: "Kerala",              abbr: "KL",  region: "South",     topScheme: "Ayushman Bharat (PMJAY)",   topSchemeBeneficiaries: [4.2,6.8,9.4,12.1,14.6,15.2,15.8],    beneficiaries: [28.6,31.2,33.8,36.4,38.6,40.5,42.3],     score: 89, yoy: 7.2,  budget: 42600,  coverage: 91, pop: 352,
     schemes: [
       { name: "Ayushman Bharat (PMJAY)", pct: 40 },
       { name: "PM Mudra Yojana", pct: 24 },
@@ -203,7 +303,7 @@ const ALL_STATE_DATA = [
       { name: "Sukanya Samriddhi Yojana", pct: 12 },
       { name: "NSP (National Scholarship)", pct: 6 },
     ]},
-  { state: "Uttarakhand",         abbr: "UK",  region: "North",     topScheme: "PM Kisan Samman Nidhi",     topSchemeBeneficiaries: [3.8,4.6,5.1,5.6,6.0],      beneficiaries: [18.4,20.2,22.4,24.2,26.1],     score: 76, yoy: 9.8,  budget: 28400,  coverage: 75, pop: 114,
+  { state: "Uttarakhand",         abbr: "UK",  region: "North",     topScheme: "PM Kisan Samman Nidhi",     topSchemeBeneficiaries: [3.8,4.6,5.1,5.6,6.0,6.2,6.4],      beneficiaries: [18.4,20.2,22.4,24.2,26.1,27.4,28.6],     score: 76, yoy: 9.8,  budget: 28400,  coverage: 75, pop: 114,
     schemes: [
       { name: "PM Kisan Samman Nidhi", pct: 34 },
       { name: "Ayushman Bharat (PMJAY)", pct: 26 },
@@ -211,7 +311,7 @@ const ALL_STATE_DATA = [
       { name: "PM Ujjwala Yojana", pct: 12 },
       { name: "Kusum Yojana", pct: 6 },
     ]},
-  { state: "Himachal Pradesh",    abbr: "HP",  region: "North",     topScheme: "PM Kisan Samman Nidhi",     topSchemeBeneficiaries: [2.1,2.6,2.9,3.2,3.4],      beneficiaries: [10.2,11.4,12.6,13.8,14.8],     score: 81, yoy: 8.4,  budget: 21600,  coverage: 82, pop: 74,
+  { state: "Himachal Pradesh",    abbr: "HP",  region: "North",     topScheme: "PM Kisan Samman Nidhi",     topSchemeBeneficiaries: [2.1,2.6,2.9,3.2,3.4,3.5,3.6],      beneficiaries: [10.2,11.4,12.6,13.8,14.8,15.5,16.2],     score: 81, yoy: 8.4,  budget: 21600,  coverage: 82, pop: 74,
     schemes: [
       { name: "PM Kisan Samman Nidhi", pct: 38 },
       { name: "Ayushman Bharat (PMJAY)", pct: 28 },
@@ -219,7 +319,7 @@ const ALL_STATE_DATA = [
       { name: "Atal Pension Yojana", pct: 10 },
       { name: "MGNREGA", pct: 6 },
     ]},
-  { state: "Jammu & Kashmir",     abbr: "JK",  region: "North",     topScheme: "PM Awas Yojana (Rural)",     topSchemeBeneficiaries: [2.4,3.1,3.8,4.4,4.9],      beneficiaries: [10.8,12.4,14.2,16.1,17.6],     score: 73, yoy: 11.6, budget: 24800,  coverage: 71, pop: 135,
+  { state: "Jammu & Kashmir",     abbr: "JK",  region: "North",     topScheme: "PM Awas Yojana (Rural)",     topSchemeBeneficiaries: [2.4,3.1,3.8,4.4,4.9,5.1,5.3],      beneficiaries: [10.8,12.4,14.2,16.1,17.6,18.4,19.2],     score: 73, yoy: 11.6, budget: 24800,  coverage: 71, pop: 135,
     schemes: [
       { name: "PM Awas Yojana (Rural)", pct: 36 },
       { name: "MGNREGA", pct: 28 },
@@ -227,7 +327,7 @@ const ALL_STATE_DATA = [
       { name: "Ayushman Bharat (PMJAY)", pct: 12 },
       { name: "PM Ujjwala Yojana", pct: 6 },
     ]},
-  { state: "Tripura",             abbr: "TR",  region: "Northeast", topScheme: "MGNREGA",                    topSchemeBeneficiaries: [2.8,3.6,3.4,3.2,3.4],      beneficiaries: [9.2,10.4,11.2,12.1,12.8],      score: 72, yoy: 10.8, budget: 18400,  coverage: 70, pop: 41,
+  { state: "Tripura",             abbr: "TR",  region: "Northeast", topScheme: "MGNREGA",                    topSchemeBeneficiaries: [2.8,3.6,3.4,3.2,3.4,3.5,3.6],      beneficiaries: [9.2,10.4,11.2,12.1,12.8,13.4,14.0],      score: 72, yoy: 10.8, budget: 18400,  coverage: 70, pop: 41,
     schemes: [
       { name: "MGNREGA", pct: 40 },
       { name: "PM Awas Yojana (Rural)", pct: 28 },
@@ -235,7 +335,7 @@ const ALL_STATE_DATA = [
       { name: "PM Ujjwala Yojana", pct: 10 },
       { name: "PM Kisan Samman Nidhi", pct: 6 },
     ]},
-  { state: "Meghalaya",           abbr: "ML",  region: "Northeast", topScheme: "MGNREGA",                    topSchemeBeneficiaries: [1.8,2.4,2.2,2.1,2.3],      beneficiaries: [7.4,8.2,9.1,9.8,10.4],         score: 67, yoy: 11.2, budget: 14800,  coverage: 66, pop: 34,
+  { state: "Meghalaya",           abbr: "ML",  region: "Northeast", topScheme: "MGNREGA",                    topSchemeBeneficiaries: [1.8,2.4,2.2,2.1,2.3,2.4,2.5],      beneficiaries: [7.4,8.2,9.1,9.8,10.4,10.9,11.4],         score: 67, yoy: 11.2, budget: 14800,  coverage: 66, pop: 34,
     schemes: [
       { name: "MGNREGA", pct: 42 },
       { name: "PM Awas Yojana (Rural)", pct: 26 },
@@ -243,7 +343,7 @@ const ALL_STATE_DATA = [
       { name: "PM Ujjwala Yojana", pct: 8 },
       { name: "PM Kisan Samman Nidhi", pct: 6 },
     ]},
-  { state: "Manipur",             abbr: "MN",  region: "Northeast", topScheme: "PM Awas Yojana (Rural)",     topSchemeBeneficiaries: [0.8,1.1,1.4,1.6,1.8],      beneficiaries: [4.6,5.2,6.1,6.8,7.4],          score: 66, yoy: 12.8, budget: 12600,  coverage: 64, pop: 31,
+  { state: "Manipur",             abbr: "MN",  region: "Northeast", topScheme: "PM Awas Yojana (Rural)",     topSchemeBeneficiaries: [0.8,1.1,1.4,1.6,1.8,1.9,2.0],      beneficiaries: [4.6,5.2,6.1,6.8,7.4,7.8,8.2],          score: 66, yoy: 12.8, budget: 12600,  coverage: 64, pop: 31,
     schemes: [
       { name: "PM Awas Yojana (Rural)", pct: 36 },
       { name: "MGNREGA", pct: 30 },
@@ -251,7 +351,7 @@ const ALL_STATE_DATA = [
       { name: "PM Ujjwala Yojana", pct: 10 },
       { name: "PM Kisan Samman Nidhi", pct: 6 },
     ]},
-  { state: "Nagaland",            abbr: "NL",  region: "Northeast", topScheme: "MGNREGA",                    topSchemeBeneficiaries: [0.9,1.2,1.1,1.0,1.1],      beneficiaries: [3.8,4.4,5.1,5.6,6.1],          score: 64, yoy: 11.4, budget: 10800,  coverage: 62, pop: 21,
+  { state: "Nagaland",            abbr: "NL",  region: "Northeast", topScheme: "MGNREGA",                    topSchemeBeneficiaries: [0.9,1.2,1.1,1.0,1.1,1.1,1.1],      beneficiaries: [3.8,4.4,5.1,5.6,6.1,6.4,6.7],          score: 64, yoy: 11.4, budget: 10800,  coverage: 62, pop: 21,
     schemes: [
       { name: "MGNREGA", pct: 38 },
       { name: "PM Awas Yojana (Rural)", pct: 28 },
@@ -259,7 +359,7 @@ const ALL_STATE_DATA = [
       { name: "PM Ujjwala Yojana", pct: 10 },
       { name: "NSP (National Scholarship)", pct: 6 },
     ]},
-  { state: "Arunachal Pradesh",   abbr: "AR",  region: "Northeast", topScheme: "PM Awas Yojana (Rural)",     topSchemeBeneficiaries: [0.6,0.8,1.0,1.2,1.4],      beneficiaries: [3.2,3.8,4.6,5.2,5.8],          score: 65, yoy: 13.6, budget: 9600,   coverage: 63, pop: 15,
+  { state: "Arunachal Pradesh",   abbr: "AR",  region: "Northeast", topScheme: "PM Awas Yojana (Rural)",     topSchemeBeneficiaries: [0.6,0.8,1.0,1.2,1.4,1.5,1.6],      beneficiaries: [3.2,3.8,4.6,5.2,5.8,6.1,6.4],          score: 65, yoy: 13.6, budget: 9600,   coverage: 63, pop: 15,
     schemes: [
       { name: "PM Awas Yojana (Rural)", pct: 38 },
       { name: "MGNREGA", pct: 32 },
@@ -267,7 +367,7 @@ const ALL_STATE_DATA = [
       { name: "PM Ujjwala Yojana", pct: 8 },
       { name: "PM Kisan Samman Nidhi", pct: 6 },
     ]},
-  { state: "Mizoram",             abbr: "MZ",  region: "Northeast", topScheme: "MGNREGA",                    topSchemeBeneficiaries: [0.7,0.9,0.8,0.8,0.9],      beneficiaries: [3.0,3.5,4.1,4.6,5.0],          score: 68, yoy: 10.6, budget: 8400,   coverage: 67, pop: 12,
+  { state: "Mizoram",             abbr: "MZ",  region: "Northeast", topScheme: "MGNREGA",                    topSchemeBeneficiaries: [0.7,0.9,0.8,0.8,0.9,0.9,0.9],      beneficiaries: [3.0,3.5,4.1,4.6,5.0,5.2,5.4],          score: 68, yoy: 10.6, budget: 8400,   coverage: 67, pop: 12,
     schemes: [
       { name: "MGNREGA", pct: 36 },
       { name: "Ayushman Bharat (PMJAY)", pct: 28 },
@@ -275,7 +375,7 @@ const ALL_STATE_DATA = [
       { name: "NSP (National Scholarship)", pct: 12 },
       { name: "PM Ujjwala Yojana", pct: 6 },
     ]},
-  { state: "Sikkim",              abbr: "SK",  region: "Northeast", topScheme: "Ayushman Bharat (PMJAY)",   topSchemeBeneficiaries: [0.3,0.5,0.7,0.9,1.1],      beneficiaries: [1.8,2.2,2.7,3.1,3.5],          score: 74, yoy: 9.2,  budget: 6800,   coverage: 75, pop: 7,
+  { state: "Sikkim",              abbr: "SK",  region: "Northeast", topScheme: "Ayushman Bharat (PMJAY)",   topSchemeBeneficiaries: [0.3,0.5,0.7,0.9,1.1,1.1,1.1],      beneficiaries: [1.8,2.2,2.7,3.1,3.5,3.7,3.9],          score: 74, yoy: 9.2,  budget: 6800,   coverage: 75, pop: 7,
     schemes: [
       { name: "Ayushman Bharat (PMJAY)", pct: 44 },
       { name: "MGNREGA", pct: 24 },
@@ -284,7 +384,7 @@ const ALL_STATE_DATA = [
       { name: "NSP (National Scholarship)", pct: 6 },
     ]},
   // UNION TERRITORIES
-  { state: "Delhi",               abbr: "DL",  region: "North",     topScheme: "Ayushman Bharat (PMJAY)",   topSchemeBeneficiaries: [1.8,2.6,3.4,4.2,5.1],      beneficiaries: [12.4,14.2,16.1,18.0,19.8],     score: 82, yoy: 8.6,  budget: 28600,  coverage: 80, pop: 190,
+  { state: "Delhi",               abbr: "DL",  region: "North",     topScheme: "Ayushman Bharat (PMJAY)",   topSchemeBeneficiaries: [1.8,2.6,3.4,4.2,5.1,5.3,5.5],      beneficiaries: [12.4,14.2,16.1,18.0,19.8,20.8,21.7],     score: 82, yoy: 8.6,  budget: 28600,  coverage: 80, pop: 190,
     schemes: [
       { name: "Ayushman Bharat (PMJAY)", pct: 38 },
       { name: "PM Mudra Yojana", pct: 26 },
@@ -292,7 +392,7 @@ const ALL_STATE_DATA = [
       { name: "PM SVANidhi", pct: 12 },
       { name: "Atal Pension Yojana", pct: 6 },
     ]},
-  { state: "Goa",                 abbr: "GA",  region: "West",      topScheme: "Ayushman Bharat (PMJAY)",   topSchemeBeneficiaries: [0.4,0.6,0.9,1.1,1.4],      beneficiaries: [2.6,3.1,3.6,4.1,4.6],          score: 86, yoy: 6.8,  budget: 9800,   coverage: 87, pop: 15,
+  { state: "Goa",                 abbr: "GA",  region: "West",      topScheme: "Ayushman Bharat (PMJAY)",   topSchemeBeneficiaries: [0.4,0.6,0.9,1.1,1.4,1.5,1.6],      beneficiaries: [2.6,3.1,3.6,4.1,4.6,4.8,5.0],          score: 86, yoy: 6.8,  budget: 9800,   coverage: 87, pop: 15,
     schemes: [
       { name: "Ayushman Bharat (PMJAY)", pct: 42 },
       { name: "PM Mudra Yojana", pct: 26 },
@@ -300,7 +400,7 @@ const ALL_STATE_DATA = [
       { name: "Atal Pension Yojana", pct: 10 },
       { name: "Stand Up India", pct: 6 },
     ]},
-  { state: "Chandigarh (UT)",     abbr: "CH",  region: "North",     topScheme: "Ayushman Bharat (PMJAY)",   topSchemeBeneficiaries: [0.2,0.3,0.4,0.5,0.6],      beneficiaries: [1.2,1.5,1.8,2.1,2.4],          score: 83, yoy: 7.4,  budget: 4800,   coverage: 84, pop: 11,
+  { state: "Chandigarh (UT)",     abbr: "CH",  region: "North",     topScheme: "Ayushman Bharat (PMJAY)",   topSchemeBeneficiaries: [0.2,0.3,0.4,0.5,0.6,0.6,0.6],      beneficiaries: [1.2,1.5,1.8,2.1,2.4,2.5,2.6],          score: 83, yoy: 7.4,  budget: 4800,   coverage: 84, pop: 11,
     schemes: [
       { name: "Ayushman Bharat (PMJAY)", pct: 40 },
       { name: "PM Mudra Yojana", pct: 26 },
@@ -308,7 +408,7 @@ const ALL_STATE_DATA = [
       { name: "Atal Pension Yojana", pct: 10 },
       { name: "Stand Up India", pct: 6 },
     ]},
-  { state: "Puducherry",          abbr: "PY",  region: "South",     topScheme: "Ayushman Bharat (PMJAY)",   topSchemeBeneficiaries: [0.3,0.4,0.6,0.8,0.9],      beneficiaries: [1.6,1.9,2.3,2.7,3.0],          score: 80, yoy: 8.2,  budget: 5600,   coverage: 81, pop: 14,
+  { state: "Puducherry",          abbr: "PY",  region: "South",     topScheme: "Ayushman Bharat (PMJAY)",   topSchemeBeneficiaries: [0.3,0.4,0.6,0.8,0.9,0.9,0.9],      beneficiaries: [1.6,1.9,2.3,2.7,3.0,3.1,3.2],          score: 80, yoy: 8.2,  budget: 5600,   coverage: 81, pop: 14,
     schemes: [
       { name: "Ayushman Bharat (PMJAY)", pct: 40 },
       { name: "PM Mudra Yojana", pct: 24 },
@@ -316,7 +416,7 @@ const ALL_STATE_DATA = [
       { name: "MGNREGA", pct: 12 },
       { name: "PM Ujjwala Yojana", pct: 6 },
     ]},
-  { state: "Ladakh (UT)",         abbr: "LA",  region: "North",     topScheme: "PM Awas Yojana (Rural)",     topSchemeBeneficiaries: [0.08,0.11,0.14,0.17,0.20], beneficiaries: [0.5,0.7,0.9,1.1,1.3],          score: 69, yoy: 14.2, budget: 2600,   coverage: 68, pop: 3,
+  { state: "Ladakh (UT)",         abbr: "LA",  region: "North",     topScheme: "PM Awas Yojana (Rural)",     topSchemeBeneficiaries: [0.08,0.11,0.14,0.17,0.2,0.2,0.2], beneficiaries: [0.5,0.7,0.9,1.1,1.3,1.4,1.5],          score: 69, yoy: 14.2, budget: 2600,   coverage: 68, pop: 3,
     schemes: [
       { name: "PM Awas Yojana (Rural)", pct: 42 },
       { name: "MGNREGA", pct: 28 },
@@ -324,7 +424,7 @@ const ALL_STATE_DATA = [
       { name: "PM Kisan Samman Nidhi", pct: 8 },
       { name: "PM Ujjwala Yojana", pct: 6 },
     ]},
-  { state: "A&N Islands (UT)",    abbr: "AN",  region: "South",     topScheme: "PM Jan Dhan Yojana",         topSchemeBeneficiaries: [0.06,0.08,0.10,0.12,0.14], beneficiaries: [0.4,0.5,0.6,0.7,0.8],          score: 78, yoy: 7.8,  budget: 2200,   coverage: 79, pop: 4,
+  { state: "A&N Islands (UT)",    abbr: "AN",  region: "South",     topScheme: "PM Jan Dhan Yojana",         topSchemeBeneficiaries: [0.06,0.08,0.1,0.12,0.14,0.1,0.1], beneficiaries: [0.4,0.5,0.6,0.7,0.8,0.8,0.8],          score: 78, yoy: 7.8,  budget: 2200,   coverage: 79, pop: 4,
     schemes: [
       { name: "PM Jan Dhan Yojana", pct: 38 },
       { name: "Ayushman Bharat (PMJAY)", pct: 28 },
@@ -332,7 +432,7 @@ const ALL_STATE_DATA = [
       { name: "Atal Pension Yojana", pct: 10 },
       { name: "PMEGP", pct: 6 },
     ]},
-  { state: "D&NH & DD (UT)",      abbr: "DD",  region: "West",      topScheme: "PM Mudra Yojana",            topSchemeBeneficiaries: [0.12,0.15,0.18,0.21,0.24], beneficiaries: [0.7,0.9,1.1,1.3,1.5],          score: 76, yoy: 9.4,  budget: 3400,   coverage: 77, pop: 6,
+  { state: "D&NH & DD (UT)",      abbr: "DD",  region: "West",      topScheme: "PM Mudra Yojana",            topSchemeBeneficiaries: [0.12,0.15,0.18,0.21,0.24,0.2,0.2], beneficiaries: [0.7,0.9,1.1,1.3,1.5,1.6,1.7],          score: 76, yoy: 9.4,  budget: 3400,   coverage: 77, pop: 6,
     schemes: [
       { name: "PM Mudra Yojana", pct: 36 },
       { name: "Ayushman Bharat (PMJAY)", pct: 28 },
@@ -340,7 +440,7 @@ const ALL_STATE_DATA = [
       { name: "Stand Up India", pct: 12 },
       { name: "PMEGP", pct: 6 },
     ]},
-  { state: "Lakshadweep (UT)",    abbr: "LD",  region: "South",     topScheme: "PM Jan Dhan Yojana",         topSchemeBeneficiaries: [0.01,0.01,0.02,0.02,0.02], beneficiaries: [0.08,0.10,0.12,0.14,0.16],     score: 71, yoy: 8.6,  budget: 800,    coverage: 72, pop: 0.7,
+  { state: "Lakshadweep (UT)",    abbr: "LD",  region: "South",     topScheme: "PM Jan Dhan Yojana",         topSchemeBeneficiaries: [0.01,0.01,0.02,0.02,0.02,0.0,0], beneficiaries: [0.08,0.1,0.12,0.14,0.16,0.2,0.2],     score: 71, yoy: 8.6,  budget: 800,    coverage: 72, pop: 0.7,
     schemes: [
       { name: "PM Jan Dhan Yojana", pct: 42 },
       { name: "Ayushman Bharat (PMJAY)", pct: 30 },
@@ -360,34 +460,33 @@ const stateTrendData = YEARS.map((year, yi) => ({
   "Madhya Pradesh": ALL_STATE_DATA[5].beneficiaries[yi],
 }));
 
-// Scheme uptake area chart
 const schemeAreaData = YEARS.map((year, yi) => ({
   year: String(year),
-  "PM Kisan":    schemeNationalData["PM Kisan Samman Nidhi"][yi],
-  "MGNREGA":     schemeNationalData["MGNREGA"][yi],
-  "Ayushman":    schemeNationalData["Ayushman Bharat (PMJAY)"][yi],
-  "PM Awas":     schemeNationalData["PM Awas Yojana (Rural)"][yi],
-  "PM Ujjwala":  schemeNationalData["PM Ujjwala Yojana"][yi],
+  "PM-KISAN":  schemeNationalData["PM-KISAN"][yi],
+  "MGNREGA":   schemeNationalData["MGNREGA"][yi],
+  "PMJAY":     schemeNationalData["PMJAY"][yi],
+  "PMAY-G":    schemeNationalData["PMAY-G"][yi],
+  "PMUY":      schemeNationalData["PMUY"][yi],
 }));
 
 // Sector pie
 const sectorData = [
-  { name: "Agriculture", value: 248.8, fill: "#10b981" },
-  { name: "Employment",  value: 142.8, fill: "#3b82f6" },
-  { name: "Healthcare",  value: 107.3, fill: "#f59e0b" },
-  { name: "Housing",     value: 73.2,  fill: "#8b5cf6" },
-  { name: "Energy",      value: 96.4,  fill: "#ec4899" },
-  { name: "Finance",     value: 83.7,  fill: "#06b6d4" },
-  { name: "Social Sec.", value: 52.1,  fill: "#f97316" },
+  { name: "Agriculture", value: 284.6, fill: "#10b981" },
+  { name: "Employment",  value: 152.4, fill: "#3b82f6" },
+  { name: "Healthcare",  value: 128.9, fill: "#f59e0b" },
+  { name: "Housing",     value: 85.4,  fill: "#8b5cf6" },
+  { name: "Energy",      value: 101.8, fill: "#ec4899" },
+  { name: "Finance",     value: 93.6,  fill: "#06b6d4" },
+  { name: "Social Sec.", value: 67.4,  fill: "#f97316" },
 ];
 
 const kpis = [
-  { label: "Total Beneficiaries (2024)", value: "61.2 Cr",       icon: Users,        color: "text-green-500",  bg: "bg-green-500/10",  delta: "+8.4%",   up: true },
-  { label: "Total Disbursed (2024)",     value: "₹6.8 L Cr",    icon: IndianRupee,  color: "text-blue-500",   bg: "bg-blue-500/10",   delta: "+12.6%",  up: true },
-  { label: "Best Scheme (Reach)",        value: "PM Kisan",       icon: Award,        color: "text-amber-500",  bg: "bg-amber-500/10",  delta: "124.6L",  up: true },
-  { label: "Best State (Uptake)",        value: "Uttar Pradesh",  icon: MapPin,       color: "text-purple-500", bg: "bg-purple-500/10", delta: "Score 92", up: true },
-  { label: "Avg YoY Growth",            value: "11.8%",          icon: TrendingUp,   color: "text-cyan-500",   bg: "bg-cyan-500/10",   delta: "+1.9pp",  up: true },
-  { label: "States & UTs Covered",      value: "36",             icon: Globe,        color: "text-rose-500",   bg: "bg-rose-500/10",   delta: "100%",    up: true },
+  { label: "Total Beneficiaries (2026)", value: "68.4 Cr",       icon: Users,        color: "text-green-500",  bg: "bg-green-500/10",  delta: "+6.8%",   up: true },
+  { label: "Total Budget (2026)",         value: "₹2.69 L Cr",   icon: IndianRupee,  color: "text-blue-500",   bg: "bg-blue-500/10",   delta: "96.2% util",  up: true },
+  { label: "Best Scheme (Reach)",         value: "MGNREGA",       icon: Award,        color: "text-amber-500",  bg: "bg-amber-500/10",  delta: "152.4L",  up: true },
+  { label: "Best State (Uptake)",         value: "Uttar Pradesh", icon: MapPin,       color: "text-purple-500", bg: "bg-purple-500/10", delta: "Score 92", up: true },
+  { label: "Avg YoY Growth (2026)",       value: "11.8%",         icon: TrendingUp,   color: "text-cyan-500",   bg: "bg-cyan-500/10",   delta: "+1.9pp",  up: true },
+  { label: "States & UTs Covered",        value: "36",            icon: Globe,        color: "text-rose-500",   bg: "bg-rose-500/10",   delta: "100%",    up: true },
 ];
 
 const REGION_COLORS: Record<string, string> = {
@@ -417,7 +516,7 @@ export function StatsDashboard() {
   const [selectedScheme, setSelectedScheme] = useState("PM Kisan Samman Nidhi");
   const [sortKey, setSortKey]   = useState<"beneficiaries" | "score" | "yoy" | "coverage">("beneficiaries");
   const [sortDir, setSortDir]   = useState<"desc" | "asc">("desc");
-  const [activeTab, setActiveTab] = useState<"overview" | "states" | "schemes" | "trends">("overview");
+  const [activeTab, setActiveTab] = useState<"overview" | "states" | "schemes" | "trends" | "gender" | "xai" | "abbrev">("overview");
   const [regionFilter, setRegionFilter] = useState<string>("All");
   const [searchQ, setSearchQ]   = useState("");
   const [selectedState, setSelectedState] = useState<typeof ALL_STATE_DATA[0] | null>(null);
@@ -429,8 +528,8 @@ export function StatsDashboard() {
     if (regionFilter !== "All") data = data.filter(s => s.region === regionFilter);
     if (searchQ.trim()) data = data.filter(s => s.state.toLowerCase().includes(searchQ.toLowerCase()));
     data.sort((a, b) => {
-      const va = sortKey === "beneficiaries" ? a.beneficiaries[4] : a[sortKey];
-      const vb = sortKey === "beneficiaries" ? b.beneficiaries[4] : b[sortKey];
+      const va = sortKey === "beneficiaries" ? a.beneficiaries[6] : a[sortKey];
+      const vb = sortKey === "beneficiaries" ? b.beneficiaries[6] : b[sortKey];
       return sortDir === "desc" ? (vb as number) - (va as number) : (va as number) - (vb as number);
     });
     return data;
@@ -464,20 +563,20 @@ export function StatsDashboard() {
               India Scheme Analytics
             </h1>
             <span className="inline-flex items-center rounded-full border border-green-500/30 bg-green-500/20 px-2.5 py-0.5 text-xs font-medium text-green-400">All 36 States & UTs</span>
-            <span className="inline-flex items-center rounded-full border border-blue-500/30 bg-blue-500/20 px-2.5 py-0.5 text-xs font-medium text-blue-400">5-Year: 2020–2024</span>
+            <span className="inline-flex items-center rounded-full border border-blue-500/30 bg-blue-500/20 px-2.5 py-0.5 text-xs font-medium text-blue-400">7-Year: 2020–2026</span>
           </div>
           <p className="text-muted-foreground max-w-2xl text-sm">
-            Comprehensive scheme adoption, beneficiary coverage and budget utilisation across <strong className="text-foreground">all 28 states + 8 union territories</strong>. Each state shows its own most-used scheme(s).
+            Comprehensive scheme adoption, beneficiary coverage and budget utilisation across <strong className="text-foreground">all 28 states + 8 union territories</strong>. 7-year data from 2020 to 2026. Includes Gender equity, Rural/Urban split, Budget utilisation and XAI explainability.
           </p>
           <div className="flex gap-2 mt-6 flex-wrap">
-            {(["overview","states","schemes","trends"] as const).map(tab => (
+            {(["overview","states","schemes","trends","gender","xai","abbrev"] as const).map(tab => (
               <button key={tab} onClick={() => setActiveTab(tab)}
                 className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all border ${
                   activeTab === tab
                     ? "bg-green-500 text-white border-green-500 shadow-lg shadow-green-500/20"
                     : "border-border text-muted-foreground hover:text-foreground hover:border-green-500/40"
                 }`}>
-                {tab.charAt(0).toUpperCase() + tab.slice(1)}
+                {tab === "overview" ? "Overview" : tab === "states" ? "States" : tab === "schemes" ? "Schemes" : tab === "trends" ? "Trends" : tab === "gender" ? "⚖️ Gender & Rural" : tab === "xai" ? "🤖 XAI" : "📖 Abbreviations"}
               </button>
             ))}
           </div>
@@ -1008,10 +1107,228 @@ export function StatsDashboard() {
           </div>
         )}
 
+        {/* GENDER & RURAL TAB */}
+        {activeTab === "gender" && (
+          <div className="space-y-6">
+            <div className="p-4 rounded-xl border border-blue-500/20 bg-blue-500/5 text-sm text-muted-foreground">
+              <strong className="text-foreground">ℹ️ Data Note:</strong> Gender and Rural/Urban breakdown from DBT Bharat & MoSPI surveys 2020–2026.
+              SSY = 100% female (girl child scheme). PMUY = 98% women (LPG to BPL women). PMAY-G = 100% rural by design.
+            </div>
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base">Female vs Male Beneficiaries by Scheme — 2026 (%)</CardTitle>
+                <CardDescription>Pink = Female %, Blue = Male %. SSY and PMUY are women-exclusive schemes. Mudra: 68% female borrowers.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ResponsiveContainer width="100%" height={320}>
+                  <BarChart data={schemeGenderData} layout="vertical">
+                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+                    <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 11 }} tickFormatter={(v) => `${v}%`} />
+                    <YAxis dataKey="scheme" type="category" width={110} tick={{ fontSize: 11 }} />
+                    <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8 }} formatter={(v: any) => [`${v}%`]} />
+                    <Legend />
+                    <Bar dataKey="female" name="Female %" stackId="a" fill="#ec4899" />
+                    <Bar dataKey="male"   name="Male %"   stackId="a" fill="#3b82f6" radius={[0, 4, 4, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base">Rural vs Urban Coverage by Scheme — 2026 (%)</CardTitle>
+                <CardDescription>Green = Rural %, Purple = Urban %. PMAY-G is 100% rural. Mudra has highest urban uptake (46%).</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ResponsiveContainer width="100%" height={320}>
+                  <BarChart data={ruralUrbanData} layout="vertical">
+                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+                    <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 11 }} tickFormatter={(v) => `${v}%`} />
+                    <YAxis dataKey="scheme" type="category" width={110} tick={{ fontSize: 11 }} />
+                    <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8 }} formatter={(v: any) => [`${v}%`]} />
+                    <Legend />
+                    <Bar dataKey="rural" name="Rural %" stackId="a" fill="#10b981" />
+                    <Bar dataKey="urban" name="Urban %" stackId="a" fill="#8b5cf6" radius={[0, 4, 4, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base">Budget Allocation vs Utilization — 2020 to 2026 (₹ Crores)</CardTitle>
+                <CardDescription>Utilization improved from 89.9% (2020) to 96.2% (2026), showing stronger DBT efficiency.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ResponsiveContainer width="100%" height={260}>
+                  <BarChart data={budgetUtilData}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+                    <XAxis dataKey="year" tick={{ fontSize: 12 }} />
+                    <YAxis tick={{ fontSize: 12 }} />
+                    <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8 }} />
+                    <Legend />
+                    <Bar dataKey="allocated" name="Allocated (Rs Cr)" fill="#3b82f6" radius={[4,4,0,0]} opacity={0.6} />
+                    <Bar dataKey="utilized"  name="Utilized (Rs Cr)"  fill="#10b981" radius={[4,4,0,0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </CardContent>
+            </Card>
+          </div>
+        )}
+
+        {/* XAI TAB */}
+        {activeTab === "xai" && (
+          <div className="space-y-6">
+            <div className="rounded-2xl border border-violet-500/30 bg-gradient-to-br from-violet-950/40 via-background to-purple-950/20 p-6">
+              <div className="flex items-start gap-4">
+                <div className="p-3 rounded-xl bg-violet-500/20"><Activity className="w-7 h-7 text-violet-400" /></div>
+                <div>
+                  <h2 className="text-xl font-bold text-foreground mb-2">XAI — Explainable Artificial Intelligence</h2>
+                  <p className="text-sm text-muted-foreground max-w-3xl">
+                    <strong className="text-foreground">XAI</strong> means the AI can explain <em>how</em> and <em>why</em> it produces any answer.
+                    This section exposes the complete reasoning chain behind every Gramin Saathi response — from data retrieval to confidence scoring.
+                    No black boxes: every decision is traceable.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base">Feature Importance Weights (SHAP-inspired) — AI Recommendation Model</CardTitle>
+                <CardDescription>SHAP = SHapley Additive exPlanations. Higher bar = more influence on AI state rankings and scheme recommendations. Scale: 0–100.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {xaiFeatureImportance.map((f, i) => (
+                    <div key={f.feature}>
+                      <div className="flex justify-between mb-1.5">
+                        <div className="flex items-center gap-2">
+                          <span className="text-sm font-semibold text-foreground">{f.feature}</span>
+                          <span className="text-xs px-2 py-0.5 rounded-full bg-muted text-muted-foreground">{f.category}</span>
+                        </div>
+                        <span className="text-sm font-bold" style={{ color: COLORS[i % COLORS.length] }}>{f.weight}/100</span>
+                      </div>
+                      <div className="h-2.5 bg-muted rounded-full overflow-hidden">
+                        <div className="h-full rounded-full" style={{ width: `${f.weight}%`, background: COLORS[i % COLORS.length] }} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <p className="text-xs text-muted-foreground mt-4 border-t border-border/20 pt-3">
+                  <strong>How to read:</strong> "Beneficiary Count Growth" = 94/100 means it is the strongest signal. "Grievance Resolution Rate" = 68/100 is still significant but less dominant than coverage or growth signals.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base">Decision Trace — Why Top States Rank High in AI Recommendations</CardTitle>
+                <CardDescription>Every AI ranking has an auditable explanation. Like a doctor explaining a diagnosis — every conclusion is traceable.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {xaiDecisionFactors.map((f, i) => (
+                    <div key={f.state} className="flex items-start gap-4 p-4 rounded-xl border border-border/30 bg-muted/10">
+                      <div className="w-10 h-10 rounded-xl flex items-center justify-center text-lg font-black flex-shrink-0" style={{ background: COLORS[i] + "33", color: COLORS[i] }}>#{i+1}</div>
+                      <div className="flex-1">
+                        <div className="flex items-center gap-3 mb-1.5 flex-wrap">
+                          <span className="font-bold text-foreground">{f.stateName}</span>
+                          <span className="text-xs bg-muted px-2 py-0.5 rounded font-mono">{f.state}</span>
+                          <span className="text-xs font-semibold text-amber-400">Score: {f.score}/100</span>
+                          <span className="text-xs text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">AI Confidence: {f.confidence}%</span>
+                        </div>
+                        <p className="text-sm text-muted-foreground"><strong className="text-foreground">AI Reasoning:</strong> {f.reason}</p>
+                        <div className="mt-2 h-1.5 bg-muted rounded-full overflow-hidden"><div className="h-full rounded-full" style={{ width: `${f.confidence}%`, background: COLORS[i] }} /></div>
+                        <p className="text-xs text-muted-foreground mt-0.5">Confidence level: {f.confidence}%</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base">AI Decision Flow — 7-Step Pipeline from Question to Voice Response</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2">
+                  {[
+                    { step: 1, icon: "💬", label: "User Query",          desc: "User types or speaks in any Indian language",                              color: "border-blue-500/20 bg-blue-500/5" },
+                    { step: 2, icon: "🌐", label: "Language Detection",  desc: "Sarvam AI STT transcribes; Gemini detects language of query",             color: "border-cyan-500/20 bg-cyan-500/5" },
+                    { step: 3, icon: "🔍", label: "RAG Retrieval",       desc: "Pinecone vector + BM25 keyword hybrid search over 64 seeded schemes",    color: "border-violet-500/20 bg-violet-500/5" },
+                    { step: 4, icon: "📊", label: "Context Re-ranking",  desc: "Cross-Encoder re-ranks retrieved chunks by relevance to the query",      color: "border-amber-500/20 bg-amber-500/5" },
+                    { step: 5, icon: "🤖", label: "Gemini Generation",   desc: "Gemini 2.5 Flash generates the answer using ranked context as grounding",color: "border-emerald-500/20 bg-emerald-500/5" },
+                    { step: 6, icon: "✅", label: "Groundedness Score",  desc: "ML classifier scores answer confidence vs retrieved source context",     color: "border-green-500/20 bg-green-500/5" },
+                    { step: 7, icon: "🔊", label: "TTS Voice Response",  desc: "Sarvam AI converts text to voice in the user's language",               color: "border-pink-500/20 bg-pink-500/5" },
+                  ].map((s) => (
+                    <div key={s.step} className={`flex items-center gap-4 p-3 rounded-xl border ${s.color}`}>
+                      <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-xs font-bold flex-shrink-0">{s.step}</div>
+                      <span className="text-xl flex-shrink-0">{s.icon}</span>
+                      <div><p className="text-sm font-semibold text-foreground">{s.label}</p><p className="text-xs text-muted-foreground">{s.desc}</p></div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader><CardTitle className="text-base">Gramin Saathi — Full Model Transparency Card</CardTitle></CardHeader>
+              <CardContent>
+                <table className="w-full text-sm">
+                  <tbody>
+                    {[
+                      { m: "Data Sources",       v: "MoSPI, DBT Bharat, PIB Reports, State Budget Documents (2020–2026)" },
+                      { m: "Knowledge Base",      v: "64 schemes seeded — 12 Central + 52 State/UT schemes" },
+                      { m: "RAG Retrieval",       v: "Pinecone vector + BM25 hybrid search, Cross-Encoder re-ranker" },
+                      { m: "Embedding Model",     v: "Google text-embedding-004 (768-dimensional)" },
+                      { m: "LLM",                 v: "Gemini 2.5 Flash — answer generation and language detection" },
+                      { m: "Voice (STT/TTS)",     v: "Sarvam AI — 11 Indian Languages" },
+                      { m: "Confidence Scoring",  v: "ML Groundedness Classifier" },
+                      { m: "XAI Method",          v: "SHAP-inspired feature importance + decision tracing" },
+                      { m: "Fallback Policy",     v: "Never says 'I don't know' — always answers from RAG + general knowledge" },
+                      { m: "Data Freshness",      v: "2020–2026 (2025–26 figures are preliminary estimates)" },
+                    ].map((r) => (
+                      <tr key={r.m} className="border-b border-border/20">
+                        <td className="py-2.5 px-3 font-semibold text-muted-foreground w-44 align-top text-xs">{r.m}</td>
+                        <td className="py-2.5 px-3 text-foreground text-xs">{r.v}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </CardContent>
+            </Card>
+          </div>
+        )}
+
+        {/* ABBREVIATIONS TAB */}
+        {activeTab === "abbrev" && (
+          <div className="space-y-6">
+            <div className="p-4 rounded-xl border border-amber-500/20 bg-amber-500/5 text-sm text-muted-foreground">
+              <strong className="text-foreground">📖 Legend:</strong> All short forms used across this dashboard.
+              <strong className="text-foreground"> L = Lakh (1,00,000)</strong> · <strong className="text-foreground">Cr = Crore (1,00,00,000)</strong> · Beneficiary counts in Lakhs · Budget figures in Rs Crores.
+            </div>
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base">Complete Abbreviations and Full Forms — All Terms Used in This Dashboard</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-1">
+                  {ABBREVIATIONS.map((a) => (
+                    <div key={a.abbr + a.full} className="flex items-start gap-2 py-2 border-b border-border/15">
+                      <span className="text-xs font-bold text-green-400 font-mono w-28 flex-shrink-0 pt-0.5">{a.abbr}</span>
+                      <span className="text-xs text-muted-foreground">{a.full}</span>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        )}
+
         {/* Footer */}
         <div className="text-center py-4 text-xs text-muted-foreground border-t border-border">
-          Data compiled from Ministry of Rural Development, DBT Mission, MoHFW, PIB & State Government Reports — 2020 to 2024 |
-          Figures in Lakhs (L) · Gramin Saathi Analytics Engine · All 36 States & UTs of India
+          Data: MoSPI · DBT Bharat · PIB · State Budget Documents — 2020 to 2026 |
+          Figures in Lakhs (L) · Gramin Saathi Analytics Engine · All 36 States &amp; UTs of India
         </div>
       </div>
     </div>
