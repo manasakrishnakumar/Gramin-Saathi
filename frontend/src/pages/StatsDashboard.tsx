@@ -656,8 +656,8 @@ export function StatsDashboard() {
                       <YAxis tick={{ fill:"hsl(var(--muted-foreground))", fontSize:11 }} />
                       <Tooltip content={<CustomTooltip />} />
                       <Legend />
-                      {[["PM Kisan","#10b981",0],["MGNREGA","#3b82f6",1],["Ayushman","#f59e0b",2],["PM Awas","#8b5cf6",3],["PM Ujjwala","#ec4899",4]].map(([n,c,i])=>(
-                        <Area key={n as string} type="monotone" dataKey={n as string} stroke={c as string} fill={`url(#g${i})`} strokeWidth={2}/>
+                      {[["PM-KISAN","PM Kisan","#10b981",0],["MGNREGA","MGNREGA","#3b82f6",1],["PMJAY","Ayushman","#f59e0b",2],["PMAY-G","PM Awas","#8b5cf6",3],["PMUY","PM Ujjwala","#ec4899",4]].map(([key,label,c,i])=>(
+                        <Area key={key as string} name={label as string} type="monotone" dataKey={key as string} stroke={c as string} fill={`url(#g${i})`} strokeWidth={2}/>
                       ))}
                     </AreaChart>
                   </ResponsiveContainer>
@@ -1433,3 +1433,4 @@ export function StatsDashboard() {
     </div>
   );
 }
+
