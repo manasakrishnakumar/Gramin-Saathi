@@ -2,7 +2,7 @@
 
 State-wise scheme data files kept with the Gramin Saathi project for reference. They are plain CSV files, one row per State / Union Territory plus a total row.
 
-**Current status:** none of these files is read by the application code. The statistics dashboard (`frontend/src/pages/StatsDashboard.tsx`) uses its own embedded dataset, and the machine-learning models are trained on generated data (`backend/ml/data/generate_*.py`). These CSV files are the real, official-style figures that the dashboard data could be checked against or replaced with.
+**Current status:** the back end reads these files (`backend/app/services/official_data.py`) and serves them at `GET /api/v1/official-stats/`. The statistics dashboard shows them in its **Official Data** tab (`frontend/src/components/OfficialDataTab.tsx`). The rest of the dashboard still uses its own embedded figures, and the machine-learning models are trained on generated data (`backend/ml/data/generate_*.py`). `KPCL_Energy_Generation_July_2026.csv` is not read.
 
 | File | Scheme / subject | Content | Rows (excl. header) | Columns |
 |---|---|---|---|---|

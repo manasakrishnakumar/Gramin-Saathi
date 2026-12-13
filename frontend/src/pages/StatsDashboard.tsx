@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { OfficialDataTab } from "@/components/OfficialDataTab";
 import {
   BarChart, Bar, LineChart, Line, PieChart, Pie, Cell,
   XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
@@ -541,7 +542,7 @@ export function StatsDashboard() {
   const [selectedScheme, setSelectedScheme] = useState("PM Kisan Samman Nidhi");
   const [sortKey, setSortKey]   = useState<"beneficiaries" | "score" | "yoy" | "coverage">("beneficiaries");
   const [sortDir, setSortDir]   = useState<"desc" | "asc">("desc");
-  const [activeTab, setActiveTab] = useState<"overview" | "states" | "schemes" | "trends" | "gender" | "xai" | "abbrev">("overview");
+  const [activeTab, setActiveTab] = useState<"overview" | "states" | "schemes" | "trends" | "gender" | "xai" | "abbrev" | "official">("overview");
   const [regionFilter, setRegionFilter] = useState<string>("All");
   const [searchQ, setSearchQ]   = useState("");
   const [selectedState, setSelectedState] = useState<typeof ALL_STATE_DATA[0] | null>(null);
@@ -594,14 +595,14 @@ export function StatsDashboard() {
             Comprehensive scheme adoption, beneficiary coverage and budget utilisation across <strong className="text-foreground">all 28 states + 8 union territories</strong>. 7-year data from 2020 to 2026. Includes Gender equity, Rural/Urban split, Budget utilisation and XAI explainability.
           </p>
           <div className="flex gap-2 mt-6 flex-wrap">
-            {(["overview","states","schemes","trends","gender","xai","abbrev"] as const).map(tab => (
+            {(["overview","states","schemes","trends","gender","xai","abbrev","official"] as const).map(tab => (
               <button key={tab} onClick={() => setActiveTab(tab)}
                 className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all border ${
                   activeTab === tab
                     ? "bg-green-500 text-white border-green-500 shadow-lg shadow-green-500/20"
                     : "border-border text-muted-foreground hover:text-foreground hover:border-green-500/40"
                 }`}>
-                {tab === "overview" ? "Overview" : tab === "states" ? "States" : tab === "schemes" ? "Schemes" : tab === "trends" ? "Trends" : tab === "gender" ? "⚖️ Gender & Rural" : tab === "xai" ? "🤖 XAI" : "📖 Abbreviations"}
+                {tab === "overview" ? "Overview" : tab === "states" ? "States" : tab === "schemes" ? "Schemes" : tab === "trends" ? "Trends" : tab === "gender" ? "⚖️ Gender & Rural" : tab === "xai" ? "🤖 XAI" : tab === "official" ? "📊 Official Data" : "📖 Abbreviations"}
               </button>
             ))}
           </div>
@@ -1423,6 +1424,8 @@ export function StatsDashboard() {
             </Card>
           </div>
         )}
+
+        {activeTab === "official" && <OfficialDataTab />}
 
         {/* Footer */}
         <div className="text-center py-4 text-xs text-muted-foreground border-t border-border">
