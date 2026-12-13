@@ -38,7 +38,6 @@ class Settings(BaseSettings):
     
     # Cache
     MAX_LOCAL_CACHE: int = 50
-    MAX_LOCAL_CACHE: int = 50
     CACHE_TTL: int = 86400
     
     # Sarvam AI

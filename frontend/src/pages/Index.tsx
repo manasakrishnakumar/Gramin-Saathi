@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { Features } from "@/components/Features";
 import { UseCases } from "@/components/UseCases";
@@ -18,7 +17,6 @@ const Index = () => {
     <div className="min-h-screen bg-background relative">
       <ParticlesBackground className="fixed inset-0 z-0 pointer-events-none" />
       <div className="relative z-10">
-        <Navbar />
         <Hero onChatOpen={() => navigate("/chat")} />
         <Features />
         <UseCases />

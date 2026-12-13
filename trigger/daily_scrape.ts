@@ -9,9 +9,9 @@ export const dailyScrapingTask = schedules.task({
         logger.info("Starting Daily Scraping Job via Trigger.dev", { payload });
 
         // The URL of your deployed FastAPI backend
-        // When running locally, you might use http://localhost:8000
+        // When running locally, you might use http://localhost:8001
         // When deployed, set this env var to your public URL
-        const backendUrl = process.env.BACKEND_URL || "http://localhost:8000";
+        const backendUrl = process.env.BACKEND_URL || "http://localhost:8001";
         const scrapeEndpoint = `${backendUrl}/api/v1/scraper/trigger`;
 
         logger.info(`Triggering scraper at: ${scrapeEndpoint}`);
